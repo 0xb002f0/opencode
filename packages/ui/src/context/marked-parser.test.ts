@@ -120,10 +120,21 @@ test.each(["\\frac{1}{", "\\notacommand{x}", ""])("keeps a math fence KaTeX cann
   expect(html).not.toContain("katex")
 })
 
-test("keeps the fence language for code without a lexer", async () => {
-  const html = await parser.parse("```mermaid\ngraph TD; A-->B\n```\n")
+test("highlights nushell code fences", async () => {
+  for (const tag of ["nu", "nushell"]) {
+    const html = await parser.parse(`\`\`\`${tag}\nexport def greet [name: string] { ls src/* | sort-by modified }\n\`\`\`\n`)
 
-  expect(html).toContain('<code class="language-mermaid">graph TD; A--&gt;B</code>')
+    expect(html).toContain(`<code class="language-${tag}">`)
+    expect(html).toContain('<span style="color:var(--syntax-keyword)">export </span>')
+    expect(html).toContain('<span style="color:var(--syntax-keyword)">def </span>')
+    expect(html).toContain('<span style="color:var(--syntax-primitive)">sort-by </span>')
+  }
+})
+
+test("keeps the fence language for code without a lexer", async () => {
+  const html = await parser.parse("```blood\ngraph TD; A-->B\n```\n")
+
+  expect(html).toContain('<code class="language-blood">graph TD; A--&gt;B</code>')
 })
 
 test.each(["```", "~~~"])("recognizes an empty %s fence at EOF", async (fence) => {

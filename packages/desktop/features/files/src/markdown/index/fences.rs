@@ -30,7 +30,7 @@ pub(in crate::markdown) const FENCE_LINE_MIN_H: f32 = 20.0;
 /// Top/bottom code-frame padding in points matching `MarkdownStyle::code_block_pad`.
 pub(in crate::markdown) const FENCE_PAD_Y: f32 = 12.0;
 
-const SHELLS: [&str; 7] = ["bash", "sh", "shell", "zsh", "fish", "console", "terminal"];
+const SHELLS: [&str; 9] = ["bash", "sh", "shell", "zsh", "fish", "nu", "nushell", "console", "terminal"];
 const PLAIN_TEXT: [&str; 4] = ["text", "txt", "plain", "plaintext"];
 
 /// Discriminates split `Block::Code` vs `Block::Diff` fences.

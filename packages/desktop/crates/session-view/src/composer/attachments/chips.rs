@@ -386,6 +386,7 @@ const LANGUAGES: &[(&str, &[&str])] = &[
     ("MDX", &["mdx"]),
     ("Nim", &["nim"]),
     ("Nix", &["nix"]),
+    ("Nushell", &["nu"]),
     ("OCaml", &["ml", "mli"]),
     ("Perl", &["pl", "pm"]),
     ("PHP", &["php"]),
